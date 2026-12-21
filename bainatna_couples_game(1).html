@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#21152d">
+<title>بيناتنا | لعبة زوجية</title>
+<style>
+:root{--bg:#120e18;--panel:#211a2b;--panel2:#2b2138;--ink:#fff8f1;--muted:#c8b9d1;--pink:#ff8eb5;--gold:#f6d28b;--line:#493653}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#392442 0,transparent 36%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 20px 18px;text-align:center}h1{font-size:30px;margin:0 0 6px;letter-spacing:.3px}header p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:680px;margin:auto;padding:0 16px 38px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 18px}
+button{font:inherit;border:0;cursor:pointer}.tab{padding:13px;border-radius:14px;background:var(--panel);color:var(--muted);font-weight:700;border:1px solid var(--line)}.tab.active{background:var(--pink);color:#281522;border-color:transparent}
+.panel{background:linear-gradient(145deg,var(--panel),#1a1422);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 12px 35px #0003}
+h2{font-size:20px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.chip{padding:8px 12px;border-radius:99px;background:var(--panel2);color:var(--muted);border:1px solid var(--line);font-size:13px}.chip.active{background:#52364d;color:#fff;border-color:var(--pink)}
+.card{background:linear-gradient(150deg,#34263f,#241b30);border:1px solid #65445e;border-radius:20px;padding:22px 18px;margin:12px 0;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.symbol{font-size:42px;margin-bottom:8px}.card h3{font-size:23px;margin:0 0 9px}.card p{color:#e0d4e5;line-height:1.75;margin:0;font-size:15px}.tag{color:var(--gold);font-size:12px;margin-top:12px}
+.actions{display:flex;gap:9px;margin-top:14px}.primary,.secondary{flex:1;padding:13px;border-radius:14px;font-weight:800}.primary{background:var(--pink);color:#281522}.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mini{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;text-align:right;color:var(--ink)}.mini strong{display:block;margin-bottom:5px}.mini small{color:var(--muted);line-height:1.5}
+.hidden{display:none}.notice{font-size:12px;color:var(--muted);line-height:1.7;margin:17px 3px 0;text-align:center}
+footer{text-align:center;color:#8f8099;font-size:11px;padding:4px 20px 24px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>بيناتنا 💗</h1><p>لعبة خفيفة للزوجين — اختاروا، اسحبوا بطاقة، وخلي القرار مشتركاً.</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" id="posTab" onclick="show('positions')">وضعيات وأفكار</button>
+<button class="tab" id="cardTab" onclick="show('cards')">بطاقات للزوجين</button>
+</div>
+
+<section id="positions" class="panel">
+<h2>مكتبة الوضعيات</h2><p class="sub">أفكار عامة وغير تصويرية؛ اختاروا ما يناسب راحتكما وتفضيلاتكما.</p>
+<div class="filters" id="posFilters">
+<button class="chip active" onclick="filterPos('الكل',this)">الكل</button>
+<button class="chip" onclick="filterPos('هادئة',this)">هادئة</button>
+<button class="chip" onclick="filterPos('قريبة',this)">قريبة</button>
+<button class="chip" onclick="filterPos('متنوعة',this)">متنوعة</button>
+</div>
+<div class="card" id="posCard"><div class="symbol">🫶</div><h3>اختاروا فكرة</h3><p>اضغطوا «اختيار عشوائي» لعرض فكرة جديدة.</p></div>
+<div class="actions"><button class="primary" onclick="randomPos()">اختيار عشوائي</button><button class="secondary" onclick="nextPos()">التالي</button></div>
+<div class="grid" id="posGrid"></div>
+</section>
+
+<section id="cards" class="panel hidden">
+<h2>بطاقات للزوجين</h2><p class="sub">اسحبوا بطاقة بالتناوب. يحق لأي طرف تخطي أي بطاقة دون تبرير.</p>
+<div class="filters" id="cardFilters">
+<button class="chip active" onclick="filterCards('الكل',this)">الكل</button>
+<button class="chip" onclick="filterCards('رومانسية',this)">رومانسية</button>
+<button class="chip" onclick="filterCards('جرأة لطيفة',this)">جرأة لطيفة</button>
+<button class="chip" onclick="filterCards('تواصل',this)">تواصل</button>
+</div>
+<div class="card" id="coupleCard"><div class="symbol">🎴</div><h3>بطاقتكم التالية</h3><p>اضغطوا «اسحب بطاقة» لتبدأ اللعبة.</p></div>
+<div class="actions"><button class="primary" onclick="drawCard()">اسحب بطاقة</button><button class="secondary" onclick="drawCard()">بطاقة ثانية</button></div>
+</section>
+<p class="notice">اللعبة للبالغين وبالتراضي المتبادل. اتفقوا مسبقاً على الحدود، وتوقفوا متى ما أراد أحدكما. لا تُحفظ اختياراتكم ولا تُرسل إلى أي مكان.</p>
+</main>
+<footer>بيناتنا • تعمل على هذا الجهاز دون حساب أو اتصال بالإنترنت</footer>
+<script>
+const positions=[
+["تقارب وجهاً لوجه","وضعية جلوس متقابل مع دعم الظهر والاقتراب بالقدر المريح للطرفين.","قريبة","🫶"],
+["استرخاء جنباً إلى جنب","استلقاء على الجانب مع وسائد للدعم، والتركيز على الراحة والتواصل.","هادئة","🌙"],
+["جلوس مريح","اختاروا مقعداً ثابتاً ومريحاً، مع تعديل المسافة والزاوية بما يلائمكما.","هادئة","🛋️"],
+["وقوف مع دعم","قرب سطح ثابت للاستناد، مع تجنب أي وضع يسبب فقدان التوازن أو إجهاداً.","متنوعة","✨"],
+["استلقاء مع وسادة","استخدموا وسادة لدعم أسفل الظهر أو الركبتين، وعدّلوا الارتفاع حسب الراحة.","هادئة","☁️"],
+["تقارب جانبي","استلقاء متقارب على الجانب؛ خيار هادئ يسمح بالتواصل وتغيير الوضع بسهولة.","قريبة","💗"],
+["جلوس على طرف السرير","جلوس مريح مع دعم القدمين والظهر، وتعديل الوضع لتجنب الضغط على المفاصل.","متنوعة","🛏️"],
+["حضن واسترخاء","ابدؤوا بحضن طويل ولمسات متفق عليها، دون الحاجة إلى هدف أو استعجال.","قريبة","🤍"],
+["اختيار الوسائد","جرّبوا ترتيب وسادة أو اثنتين للدعم، وتأكدوا من عدم وجود ألم أو ضغط.","هادئة","🧸"],
+["تبديل الأدوار","يتناوب كل طرف على اقتراح ما يجعله مرتاحاً، مع سؤال واضح قبل أي تغيير.","متنوعة","🔄"],
+["إيقاع بطيء","اختاروا وضعاً مريحاً واتفقوا على التمهّل والتوقف فور ظهور أي انزعاج.","هادئة","🕯️"],
+["وضعية من اختياركما","كل طرف يقترح تعديلاً بسيطاً، ولا يُعتمد إلا إذا وافق الطرفان.","متنوعة","🎯"]
+];
+const cards=[
+["قل شيئاً تحبه في الآخر","اذكر صفة واحدة تقدّرها في شريكك مع مثال صغير.","رومانسية","💌"],
+["موعد من 10 دقائق","اقضيا عشر دقائق دون هواتف: حديث أو موسيقى أو عناق.","رومانسية","🕯️"],
+["سؤال صريح ولطيف","ما الشيء الذي يجعلك تشعر بالقرب والأمان؟","تواصل","💬"],
+["اختيار الموسيقى","كل طرف يختار أغنية تعبّر عن مزاجه الآن.","رومانسية","🎵"],
+["مجاملة محددة","قدّم مجاملة صادقة عن شيء لاحظته اليوم.","رومانسية","🌷"],
+["اتفاق الإشارة","اختارا كلمة تعني «أبطئ» وكلمة تعني «توقف» واحترماهما دائماً.","تواصل","🤝"],
+["قبلة إذا وافق الطرفان","اسأل شريكك إن كان يرغب بقبلة، واحترم الإجابة.","جرأة لطيفة","💋"],
+["تحدي النظرات","انظرا إلى عيني بعضكما لمدة 20 ثانية، ثم شاركا شعوركما.","جرأة لطيفة","👀"],
+["حضن طويل","اسأل إن كان الحضن مرغوباً، ثم خذا وقتكما بالراحة.","جرأة لطيفة","🫂"],
+["أمنية صغيرة","ما لفتة بسيطة تتمنى أن يقوم بها شريكك هذا الأسبوع؟","تواصل","⭐"],
+["ذكرى جميلة","احكيا عن ذكرى مشتركة تحبّان استعادتها.","رومانسية","📸"],
+["حدود مريحة","اذكر كل منكما شيئاً يحبه وشيئاً لا يفضله، دون أحكام.","تواصل","🧭"],
+["رسالة سرية","اكتب جملة لطيفة في ملاحظات الهاتف وأرها لشريكك.","رومانسية","✉️"],
+["اختيار متبادل","كل طرف يقترح نشاطاً لطيفاً، ثم اختارا ما يناسبكما معاً.","تواصل","🎲"],
+["لمسة متفق عليها","اسأل شريكك عن نوع اللمسة التي يجدها مريحة اليوم.","جرأة لطيفة","✨"],
+["دقيقة امتنان","اذكر شيئاً واحداً تشكر شريكك عليه.","رومانسية","🙏"],
+["سؤال عن الرغبات","ما تجربة رومانسية جديدة تودّان تجربتها معاً؟","تواصل","💭"],
+["رقصة بطيئة","اختارا مقطعاً موسيقياً وارقصا معاً إن رغبتما.","رومانسية","💃"],
+["تحدي الهمس","اهمس بمجاملة أو ذكرى لطيفة بعد أخذ الموافقة.","جرأة لطيفة","🌙"],
+["بطاقة تخطّي","يمكن لأي طرف تخطي البطاقة واختيار غيرها بلا شرح.","تواصل","🃏"]
+];
+let posFilter="الكل",cardFilter="الكل",posIndex=-1;
+function show(which){document.getElementById("positions").classList.toggle("hidden",which!=="positions");document.getElementById("cards").classList.toggle("hidden",which!=="cards");document.getElementById("posTab").classList.toggle("active",which==="positions");document.getElementById("cardTab").classList.toggle("active",which==="cards")}
+function posList(){return positions.map((p,i)=>({...p,i})).filter(p=>posFilter==="الكل"||p[2]===posFilter)}
+function renderPosGrid(){document.getElementById("posGrid").innerHTML=posList().map(p=>`<button class="mini" onclick="showPos(${p.i})"><strong>${p[3]} ${p[0]}</strong><small>${p[1]}</small></button>`).join("")}
+function showPos(i){posIndex=i;let p=positions[i];document.getElementById("posCard").innerHTML=`<div class="symbol">${p[3]}</div><h3>${p[0]}</h3><p>${p[1]}</p><div class="tag">${p[2]}</div>`}
+function randomPos(){let a=posList();if(!a.length)return;let p=a[Math.floor(Math.random()*a.length)];showPos(p.i)}
+function nextPos(){let a=posList();if(!a.length)return;let current=a.findIndex(p=>p.i===posIndex);showPos(a[(current+1)%a.length].i)}
+function filterPos(v,b){posFilter=v;document.querySelectorAll("#posFilters .chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderPosGrid();randomPos()}
+function filterCards(v,b){cardFilter=v;document.querySelectorAll("#cardFilters .chip").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
+function drawCard(){let a=cards.filter(c=>cardFilter==="الكل"||c[2]===cardFilter);let c=a[Math.floor(Math.random()*a.length)];document.getElementById("coupleCard").innerHTML=`<div class="symbol">${c[3]}</div><h3>${c[0]}</h3><p>${c[1]}</p><div class="tag">${c[2]}</div>`}
+renderPosGrid();
+</script>
+</body></html>
